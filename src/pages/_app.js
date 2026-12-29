@@ -1,10 +1,11 @@
+import "lenis/dist/lenis.css";
 import "@/styles/globals.sass";
-import MainLayout from "@/layouts/main-layout";
+import { Inter } from "next/font/google";
 import { appWithTranslation } from "next-i18next";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import Layout from "@/components/layout/Layout";
+import ScrollProgressBar from "@/components/layout/ScrollProgressBar";
 import LenisProvider from "@/providers/LenisProvider";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
-import { Inter } from "@next/font/google";
 
 // One variable font file covers every weight, self-hosted by next/font.
 const inter = Inter({
@@ -12,9 +13,11 @@ const inter = Inter({
   display: "swap",
 });
 
+const defaultLayout = (page) => <Layout>{page}</Layout>;
+
 function App({ Component, pageProps }) {
-  const getLayout =
-    Component.getLayout || ((page) => <MainLayout>{page}</MainLayout>);
+  const getLayout = Component.getLayout ?? defaultLayout;
+
   return (
     <>
       <style jsx global>{`
@@ -25,8 +28,8 @@ function App({ Component, pageProps }) {
       <LenisProvider>
         <ScrollProgressBar />
         {getLayout(<Component {...pageProps} />)}
-        <SpeedInsights />
       </LenisProvider>
+      <SpeedInsights />
     </>
   );
 }

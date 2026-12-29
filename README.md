@@ -1,38 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# sebastianarango.com
 
-## Getting Started
+Personal portfolio built with Next.js (Pages Router), Sass modules and
+next-i18next. Available in English (`/`) and Spanish (`/es`).
 
-First, run the development server:
+## Scripts
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+Requires Node 20.9 or newer.
+
+| Command       | What it does                           |
+| ------------- | -------------------------------------- |
+| `yarn dev`    | Development server on `localhost:3000` |
+| `yarn build`  | Production build                       |
+| `yarn start`  | Serves the production build            |
+| `yarn lint`   | ESLint                                 |
+| `yarn format` | Prettier                               |
+
+## Layout
+
+```
+src/
+  components/
+    layout/     header, mobile menu, footer, contact form
+    sections/   one component per home page section
+    ui/         shared building blocks (Section, Reveal, ExternalLink…)
+    cv/         printable CV
+  config/       site constants and section order
+  data/         jobs, projects, courses, certifications, tools
+  hooks/        browser state (media queries, parallax, header scroll…)
+  lib/          pure helpers (dates, lookups, anchors)
+  pages/        routes
+  providers/    smooth scrolling
+  styles/       global styles and Sass mixins
+public/locales/ all visible copy, per language
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Each component keeps its stylesheet next to it.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Editing content
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- **Job:** add an entry to `src/data/experiences.js`, then its copy under
+  `experience.<key>` in both `common.json` files.
+- **Project:** add it to `src/data/projects.js`, then
+  `portfolio.projectsMade.<key>` in both languages.
+- **Course:** add it to `src/data/courses.js`, then
+  `portfolio.courses.<key>` in both languages.
+- **Certification:** add it to `src/data/certifications.json` and put the PDF in
+  `public/certificates/`.
+- **CV:** `src/data/cv.js`. The `/cv` page only exists in development
+  (`yarn dev`), where "Download as PDF" uses the browser's print dialog.

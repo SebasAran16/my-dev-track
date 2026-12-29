@@ -1,0 +1,46 @@
+@use "mixins" as *
+
+.section
+    position: relative
+    padding-block: 6rem
+    background: var(--bg)
+    color: var(--fg)
+    +from($bp-lg)
+        padding-block: 9rem
+
+.compact
+    padding-bottom: 4rem
+    +from($bp-lg)
+        padding-bottom: 6rem
+
+.divided
+    padding-top: 2rem
+    +from($bp-lg)
+        padding-top: 3rem
+
+.container
+    +container
+
+.heading
+    display: grid
+    gap: 1.25rem
+    margin-bottom: 3.5rem
+    padding-top: 1.25rem
+    border-top: 1px solid var(--line)
+    +from($bp-lg)
+        grid-template-columns: 3fr 9fr
+        margin-bottom: 5rem
+
+.label
+    +mono-label
+    display: inline-flex
+    gap: 0.75rem
+    align-self: start
+
+.number
+    color: var(--fg)
+
+.title
+    font-size: clamp(2.25rem, 5.5vw, 4.25rem)
+    letter-spacing: -0.045em
+    line-height: 1

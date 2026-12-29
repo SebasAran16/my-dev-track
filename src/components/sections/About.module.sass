@@ -1,0 +1,45 @@
+@use "mixins" as *
+
+.grid
+    display: grid
+    gap: 4rem
+    +from($bp-lg)
+        grid-template-columns: 3fr 9fr
+        > *
+            grid-column: 2
+
+.text
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+    max-width: 68ch
+    p
+        font-size: 1.05rem
+        line-height: 1.75
+        color: var(--muted)
+    .lead
+        font-size: clamp(1.3rem, 2.4vw, 1.75rem)
+        line-height: 1.45
+        letter-spacing: -0.015em
+        color: var(--fg)
+
+.stats
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    border-top: 1px solid var(--line)
+    +from($bp-md)
+        grid-template-columns: repeat(4, 1fr)
+
+.stat
+    display: flex
+    flex-direction: column-reverse
+    gap: 0.5rem
+    padding: 1.75rem 1.25rem 0 0
+    dd
+        font-size: clamp(2.5rem, 5vw, 3.75rem)
+        font-weight: 600
+        line-height: 1
+        letter-spacing: -0.05em
+    dt
+        font-size: 0.9rem
+        color: var(--muted)

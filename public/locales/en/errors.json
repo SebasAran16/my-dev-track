@@ -1,0 +1,14 @@
+{
+  "backText": "Go back to my ",
+  "anchor": "portfolio",
+  "notFound": {
+    "metaTitle": "Page not found — Sebastian Arango",
+    "title": "Page not found",
+    "subtitle": "There is nothing at this address."
+  },
+  "serverError": {
+    "metaTitle": "Something went wrong — Sebastian Arango",
+    "title": "Something went wrong",
+    "subtitle": "Please try again in a moment."
+  }
+}

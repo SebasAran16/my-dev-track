@@ -1,8 +1,6 @@
 {
   "buttons": {
-    "home": "Home",
     "about": "About me",
-    "portfolio": "Portfolio",
     "certifications": "Certifications",
     "contact": "Contact me",
     "cv": "Download CV",
@@ -10,5 +8,8 @@
     "projects": "Projects",
     "menu": "Menu",
     "close": "Close"
-  }
+  },
+  "primaryNav": "Primary",
+  "mobileNav": "Mobile",
+  "skipToContent": "Skip to content"
 }

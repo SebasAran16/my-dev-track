@@ -1,0 +1,112 @@
+@use "mixins" as *
+
+.grid
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.25rem
+    +from($bp-lg)
+        grid-template-columns: 1fr 1fr
+        gap: 1.5rem
+
+.card
+    display: flex
+    flex-direction: column
+    gap: 1.25rem
+    height: 100%
+    padding: 1.75rem
+    border: 1px solid var(--line)
+    border-radius: var(--radius-lg)
+    background: var(--bg-elev)
+    transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out, border-color 0.5s $ease-out
+    +from($bp-md)
+        padding: 2.25rem
+    +hover
+        transform: translateY(-4px)
+        border-color: var(--line-strong)
+        box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.18)
+
+.top
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem
+
+.issuer
+    font-weight: 600
+    font-size: 0.95rem
+
+.validity
+    display: flex
+    flex-wrap: wrap
+    gap: 0.4rem
+    list-style: none
+    li
+        padding: 0.25rem 0.6rem
+        border-radius: 6px
+        background: var(--bg-soft)
+        font-family: var(--font-mono)
+        font-size: 0.7rem
+        color: var(--muted)
+
+.name
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem)
+    letter-spacing: -0.03em
+    line-height: 1.15
+    a
+        text-decoration: none
+
+.description
+    font-size: 0.95rem
+    line-height: 1.7
+    color: var(--muted)
+
+.skills
+    display: flex
+    flex-wrap: wrap
+    gap: 0.4rem
+    list-style: none
+    li
+        padding: 0.3rem 0.7rem
+        border: 1px solid var(--line)
+        border-radius: 999px
+        font-size: 0.78rem
+        color: var(--fg-soft)
+
+.footer
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    margin-top: auto
+    padding-top: 1.25rem
+    border-top: 1px solid var(--line)
+
+.links
+    display: flex
+    flex-wrap: wrap
+    gap: 1.25rem
+
+.link
+    +text-link
+
+.company
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    padding: 0.35rem 0.75rem 0.35rem 0.4rem
+    border: 1px solid var(--line)
+    border-radius: 999px
+    font-size: 0.8rem
+    color: var(--fg-soft)
+    text-decoration: none
+    transition: border-color 0.3s $ease-out
+    +touch-target(0.375rem)
+    img
+        padding: 2px
+        border-radius: 50%
+        background: #0a0a0a
+        object-fit: contain
+    +hover
+        border-color: var(--fg)

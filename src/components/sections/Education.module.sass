@@ -1,0 +1,115 @@
+@use "mixins" as *
+
+.list
+    list-style: none
+    border-top: 1px solid var(--line)
+
+.course
+    border-bottom: 1px solid var(--line)
+
+.header
+    display: grid
+    grid-template-columns: auto 1fr auto
+    align-items: center
+    gap: 1rem
+    width: 100%
+    padding: 1.5rem 0
+    border: none
+    background: none
+    color: var(--fg)
+    text-align: left
+    cursor: pointer
+    +from($bp-md)
+        grid-template-columns: 4rem 1fr auto auto
+        gap: 1.5rem
+        padding: 1.75rem 0
+    +hover
+        .title
+            transform: translateX(6px)
+
+.number
+    +mono-label
+
+.title
+    font-size: clamp(1.05rem, 2vw, 1.35rem)
+    font-weight: 500
+    letter-spacing: -0.02em
+    line-height: 1.3
+    transition: transform 0.5s $ease-out
+
+.logos
+    display: none
+    +from($bp-md)
+        display: flex
+    img
+        width: 32px
+        height: 32px
+        border-radius: 50%
+        border: 2px solid var(--bg)
+        object-fit: cover
+        background: var(--bg-elev)
+        & + img
+            margin-left: -10px
+
+.toggle
+    position: relative
+    width: 36px
+    height: 36px
+    border: 1px solid var(--line-strong)
+    border-radius: 50%
+    transition: transform 0.5s $ease-out, background-color 0.4s $ease-out, border-color 0.4s $ease-out
+    &::before, &::after
+        content: ""
+        position: absolute
+        top: 50%
+        left: 50%
+        width: 12px
+        height: 1.5px
+        background: var(--fg)
+        transform: translate(-50%, -50%)
+        transition: background-color 0.4s $ease-out
+    &::after
+        transform: translate(-50%, -50%) rotate(90deg)
+
+// Animating grid rows from 0fr to 1fr gives a smooth height transition
+// without measuring content in JS.
+.panel
+    display: grid
+    grid-template-rows: 0fr
+    transition: grid-template-rows 0.6s $ease-out
+
+.panelInner
+    overflow: hidden
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 1rem
+    // Takes a closed panel out of the tab order and the accessibility tree.
+    visibility: hidden
+    transition: visibility 0.6s
+    p
+        max-width: 68ch
+        color: var(--muted)
+        line-height: 1.75
+    +from($bp-md)
+        padding-left: 5.5rem
+    &::after
+        content: ""
+        display: block
+        height: 0.75rem
+
+.open
+    .toggle
+        transform: rotate(135deg)
+        background: var(--fg)
+        border-color: var(--fg)
+        &::before, &::after
+            background: var(--bg)
+    .panel
+        grid-template-rows: 1fr
+    .panelInner
+        visibility: visible
+
+.link
+    +text-link
+    margin-bottom: 0.75rem

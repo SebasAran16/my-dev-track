@@ -1,0 +1,200 @@
+@use "mixins" as *
+
+.list
+    list-style: none
+
+// Company //
+
+.company
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 2rem
+    padding-block: 3rem
+    border-top: 1px solid var(--line)
+    border-radius: 4px
+    &:first-child
+        border-top: none
+        padding-top: 0
+    +from($bp-lg)
+        grid-template-columns: 3fr 9fr
+        gap: 0
+        padding-block: 4rem
+
+.aside
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 1.25rem
+    +from($bp-lg)
+        position: sticky
+        top: calc(var(--header-h) + 2rem)
+        align-self: start
+        padding-right: 2rem
+
+.identity
+    display: flex
+    align-items: center
+    gap: 1rem
+
+.logo
+    width: 56px
+    height: 56px
+    padding: 6px
+    border-radius: 14px
+    // Some logos are white-on-transparent, so they always sit on a dark tile.
+    background: #0a0a0a
+    object-fit: contain
+
+.companyName
+    font-size: 1.5rem
+    letter-spacing: -0.03em
+
+.period
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    margin-top: 0.25rem
+    font-size: 0.85rem
+    color: var(--muted)
+
+.companyLink
+    +text-link
+
+.certifications
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 0.5rem
+
+.certification
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    padding: 0.45rem 0.8rem
+    border: 1px solid var(--line-strong)
+    border-radius: 999px
+    background: var(--bg-elev)
+    font-size: 0.8rem
+    text-decoration: none
+    transition: border-color 0.3s $ease-out
+    +touch-target(0.25rem)
+    +hover
+        border-color: var(--fg)
+
+// Roles //
+
+.roles
+    display: flex
+    flex-direction: column
+
+.promotion
+    display: flex
+    align-items: center
+    gap: 1rem
+    margin-block: 2.5rem
+    &::before, &::after
+        content: ""
+        flex: 1
+        height: 1px
+        background: var(--line)
+    &::before
+        flex: 0 0 1.5rem
+    span
+        +mono-label
+        padding: 0.35rem 0.75rem
+        border: 1px solid var(--line-strong)
+        border-radius: 999px
+        color: var(--fg)
+
+.role
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+
+.roleHeader
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    justify-content: space-between
+    gap: 0.5rem 1.5rem
+
+.roleTitle
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem)
+    letter-spacing: -0.03em
+
+.roleTime
+    display: inline-flex
+    flex-wrap: wrap
+    gap: 0.75rem
+    font-family: var(--font-mono)
+    font-size: 0.8rem
+    color: var(--muted)
+
+.duration
+    color: var(--fg-soft)
+    &::before
+        content: "·"
+        margin-right: 0.75rem
+        color: var(--muted)
+
+.roleBody
+    display: flex
+    flex-direction: column
+    gap: 1rem
+    max-width: 68ch
+    p
+        color: var(--fg-soft)
+        line-height: 1.75
+
+.block
+    display: flex
+    flex-direction: column
+    gap: 0.75rem
+
+.blockLabel
+    +mono-label
+
+.keyWork
+    list-style: none
+    border-top: 1px solid var(--line)
+    li
+        border-bottom: 1px solid var(--line)
+    a
+        display: grid
+        gap: 0.25rem
+        padding: 1rem 0.25rem
+        text-decoration: none
+        transition: background-color 0.3s $ease-out, padding 0.4s $ease-out
+        +from($bp-md)
+            grid-template-columns: 14rem 1fr
+            gap: 2rem
+        +hover
+            background: var(--bg-soft)
+            padding-inline: 0.75rem
+
+.keyWorkName
+    display: inline-flex
+    gap: 0.4rem
+    font-weight: 600
+    color: var(--fg)
+
+.keyWorkDescription
+    font-size: 0.95rem
+    color: var(--muted)
+
+.chips
+    display: flex
+    flex-wrap: wrap
+    gap: 0.5rem
+    list-style: none
+
+.chip
+    display: inline-flex
+    align-items: center
+    gap: 0.45rem
+    padding: 0.35rem 0.75rem 0.35rem 0.5rem
+    border: 1px solid var(--line)
+    border-radius: 999px
+    background: var(--bg-elev)
+    font-size: 0.8rem
+    color: var(--fg-soft)

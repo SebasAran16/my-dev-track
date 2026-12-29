@@ -1,0 +1,56 @@
+@use "mixins" as *
+
+.form
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+    padding: 1.5rem
+    border: 1px solid var(--line)
+    border-radius: var(--radius-lg)
+    background: var(--bg-elev)
+    +from($bp-md)
+        padding: 2.5rem
+
+.row
+    display: grid
+    gap: 1.5rem
+    +from($bp-md)
+        grid-template-columns: 1fr 1fr
+
+.field
+    display: flex
+    flex-direction: column
+    gap: 0.5rem
+    > span
+        +mono-label
+    input, textarea
+        width: 100%
+        padding: 0.9rem 1rem
+        border: 1px solid var(--line)
+        border-radius: 10px
+        background: var(--bg)
+        color: var(--fg)
+        font: inherit
+        // Below 16px iOS zooms the page on focus.
+        font-size: 1rem
+        transition: border-color 0.3s $ease-out, background-color 0.3s $ease-out
+        &::placeholder
+            color: #555
+        &:hover
+            border-color: var(--line-strong)
+        &:focus
+            outline: none
+            border-color: var(--fg)
+    textarea
+        resize: vertical
+        min-height: 140px
+
+.honeypot
+    display: none
+
+.submit
+    +button-primary
+    align-self: flex-start
+    +hover
+        :global(.arrow)
+            transform: translateX(4px)

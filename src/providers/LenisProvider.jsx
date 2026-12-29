@@ -1,88 +1,57 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { REDUCED_MOTION_QUERY } from "@/config/site";
 
-const LenisContext = createContext({
-  getLenis: () => null,
-  reducedMotion: false,
-});
+const LenisContext = createContext(null);
 
-export const useLenisContext = () => useContext(LenisContext);
-
-export const useLenis = () => useContext(LenisContext).getLenis();
+/** The smooth-scroll instance, or `null` when the visitor prefers no motion. */
+export const useLenis = () => useContext(LenisContext);
 
 export function useLenisScroll(callback) {
-  const { getLenis, ready } = useContext(LenisContext);
-  const cbRef = useRef(callback);
-  useEffect(() => {
-    cbRef.current = callback;
-  }, [callback]);
+  const lenis = useLenis();
+  const callbackRef = useRef(callback);
 
   useEffect(() => {
-    if (!ready) return undefined;
-    const lenis = getLenis();
+    callbackRef.current = callback;
+  });
+
+  useEffect(() => {
     if (!lenis) return undefined;
-    const handler = (data) => cbRef.current?.(data);
-    lenis.on("scroll", handler);
-    return () => lenis.off("scroll", handler);
-  }, [getLenis, ready]);
+    const onScroll = (instance) => callbackRef.current(instance);
+    lenis.on("scroll", onScroll);
+    return () => lenis.off("scroll", onScroll);
+  }, [lenis]);
 }
 
+const easeOutExpo = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
 export default function LenisProvider({ children }) {
-  const lenisRef = useRef(null);
-  const rafRef = useRef(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [lenis, setLenis] = useState(null);
+  const reducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
 
   useEffect(() => {
-    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
+    if (reducedMotion) return undefined;
 
-  useEffect(() => {
-    if (reducedMotion) {
-      setReady(false);
-      return undefined;
-    }
-
-    const lenis = new Lenis({
+    const instance = new Lenis({
+      autoRaf: true,
+      // Smooth-scrolls plain `<a href="#id">` links.
+      anchors: { duration: 1.2 },
       duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      smoothTouch: false,
+      easing: easeOutExpo,
       touchMultiplier: 1.5,
     });
-    lenisRef.current = lenis;
-    setReady(true);
-
-    const raf = (time) => {
-      lenis.raf(time);
-      rafRef.current = requestAnimationFrame(raf);
-    };
-    rafRef.current = requestAnimationFrame(raf);
+    // The instance only exists on the client, after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLenis(instance);
 
     return () => {
-      lenis.destroy();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      lenisRef.current = null;
-      setReady(false);
+      instance.destroy();
+      setLenis(null);
     };
   }, [reducedMotion]);
 
-  const getLenis = useCallback(() => lenisRef.current, []);
-
   return (
-    <LenisContext.Provider value={{ getLenis, reducedMotion, ready }}>
-      {children}
-    </LenisContext.Provider>
+    <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
   );
 }

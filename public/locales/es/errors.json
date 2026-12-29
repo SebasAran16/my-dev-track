@@ -1,0 +1,14 @@
+{
+  "backText": "Volver a mi ",
+  "anchor": "portafolio",
+  "notFound": {
+    "metaTitle": "Página no encontrada — Sebastian Arango",
+    "title": "Página no encontrada",
+    "subtitle": "No hay nada en esta dirección."
+  },
+  "serverError": {
+    "metaTitle": "Algo ha fallado — Sebastian Arango",
+    "title": "Algo ha fallado",
+    "subtitle": "Inténtalo de nuevo en un momento."
+  }
+}

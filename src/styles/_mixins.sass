@@ -1,15 +1,28 @@
 // Shared breakpoints, easing and building blocks for the module stylesheets.
 
-$bp-sm: 640px
 $bp-md: 768px
 $bp-lg: 992px
-$bp-xl: 1200px
 
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1)
 
 @mixin from($bp)
     @media screen and (min-width: $bp)
         @content
+
+// Hover styles only where a pointer can hover, so they never stick after a tap.
+@mixin hover
+    @media (hover: hover)
+        &:hover
+            @content
+
+// Grows the tappable area of a small control without changing how it looks.
+@mixin touch-target($y: 0.625rem, $x: 0.25rem)
+    @media (pointer: coarse)
+        position: relative
+        &::after
+            content: ""
+            position: absolute
+            inset: (-$y) (-$x)
 
 @mixin container
     width: 100%
@@ -24,6 +37,20 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1)
     letter-spacing: 0.08em
     text-transform: uppercase
     color: var(--muted)
+
+@mixin text-link
+    display: inline-flex
+    gap: 0.35rem
+    padding-bottom: 2px
+    border-bottom: 1px solid var(--line-strong)
+    color: var(--fg)
+    font-size: 0.9rem
+    font-weight: 500
+    text-decoration: none
+    transition: border-color 0.3s $ease-out
+    +touch-target
+    +hover
+        border-color: var(--fg)
 
 @mixin button-base
     display: inline-flex
@@ -49,7 +76,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1)
     background: var(--fg)
     color: var(--bg)
     border: 1px solid var(--fg)
-    &:hover
+    +hover
         background: transparent
         color: var(--fg)
 
@@ -58,13 +85,5 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1)
     background: transparent
     color: var(--fg)
     border: 1px solid var(--line-strong)
-    &:hover
+    +hover
         border-color: var(--fg)
-
-// Arrow glyph that nudges on hover of its parent link.
-@mixin arrow-nudge
-    .arrow
-        display: inline-block
-        transition: transform 0.35s $ease-out
-    &:hover .arrow
-        transform: translate(2px, -2px)

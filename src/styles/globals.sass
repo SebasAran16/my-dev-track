@@ -8,7 +8,6 @@
     --container: 1240px
     --gutter: 1.25rem
     --header-h: 68px
-    --radius: 14px
     --radius-lg: 22px
 
     --bg: #0a0a0a
@@ -53,16 +52,8 @@ html
     text-rendering: optimizeLegibility
     -webkit-font-smoothing: antialiased
     -moz-osx-font-smoothing: grayscale
-
-// Lenis drives smooth scrolling; native smooth scroll would fight it.
-html.lenis, html.lenis body
-    height: auto
-
-.lenis.lenis-smooth
-    scroll-behavior: auto !important
-
-.lenis.lenis-stopped
-    overflow: hidden
+    // Keeps anchor targets clear of the fixed header.
+    scroll-padding-top: calc(var(--header-h) + 1rem)
 
 body
     background: var(--bg)
@@ -118,15 +109,51 @@ button
 ::-webkit-scrollbar-thumb:hover
     background: #444
 
-// Scroll reveal. Only applies when JS is running (the `js` class is set
-// inline in _document), so content is never hidden for no-JS visitors.
+// Arrow glyph that nudges when its link is hovered.
+.arrow
+    display: inline-block
+    transition: transform 0.35s $ease-out
+
+a
+    +hover
+        .arrow
+            transform: translate(2px, -2px)
+
+.skip-link
+    position: fixed
+    top: 0.75rem
+    left: 0.75rem
+    z-index: 200
+    padding: 0.6rem 1rem
+    border-radius: 999px
+    background: var(--fg)
+    color: var(--bg)
+    transform: translateY(-200%)
+    &:focus
+        transform: none
+
+// Highlights the card a cross-link just jumped to.
+.flash-target:target
+    animation: flash 1.6s $ease-out
+
+@keyframes flash
+    0%, 30%
+        outline: 2px solid var(--fg)
+        outline-offset: 10px
+    100%
+        outline: 2px solid transparent
+        outline-offset: 16px
+
+// Scroll reveal (see components/ui/Reveal). Only applies when JS is running
+// (the `js` class is set inline in _document), so content is never hidden for
+// no-JS visitors.
 html.js [data-reveal]
     opacity: 0
     transform: translate3d(0, 28px, 0)
     transition: opacity 0.9s $ease-out, transform 0.9s $ease-out
     transition-delay: calc(var(--d, 0) * 90ms)
 
-html.js [data-reveal].is-revealed
+html.js [data-reveal][data-revealed]
     opacity: 1
     transform: none
 

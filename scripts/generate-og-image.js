@@ -87,8 +87,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
   </text>
 
   <!-- Decorative corner brackets -->
-  <path d="M ${WIDTH-80} 140 L ${WIDTH-80} 100 L ${WIDTH-40} 100" fill="none" stroke="#00F0FF" stroke-width="2"/>
-  <path d="M ${WIDTH-80} ${HEIGHT-140} L ${WIDTH-80} ${HEIGHT-100} L ${WIDTH-40} ${HEIGHT-100}" fill="none" stroke="#FF2D7B" stroke-width="2"/>
+  <path d="M ${WIDTH - 80} 140 L ${WIDTH - 80} 100 L ${WIDTH - 40} 100" fill="none" stroke="#00F0FF" stroke-width="2"/>
+  <path d="M ${WIDTH - 80} ${HEIGHT - 140} L ${WIDTH - 80} ${HEIGHT - 100} L ${WIDTH - 40} ${HEIGHT - 100}" fill="none" stroke="#FF2D7B" stroke-width="2"/>
 
   <!-- Scanlines overlay -->
   <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grid)" opacity="0.3"/>
@@ -98,5 +98,5 @@ const outPath = path.join(__dirname, "..", "public", "og-image.svg");
 fs.writeFileSync(outPath, svg, "utf-8");
 console.log(`OG image written to ${outPath}`);
 console.log(
-  "For best compatibility, convert to PNG (1200x630):\n  npx sharp-cli -i public/og-image.svg -o public/og-image.png --width 1200"
+  "For best compatibility, convert to PNG (1200x630):\n  npx sharp-cli -i public/og-image.svg -o public/og-image.png --width 1200",
 );

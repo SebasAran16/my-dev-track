@@ -1,0 +1,164 @@
+@use "mixins" as *
+
+.header
+    position: fixed
+    inset: 0 0 auto 0
+    z-index: 100
+    transition: transform 0.5s $ease-out
+    &::before
+        content: ""
+        position: absolute
+        inset: 0
+        height: var(--header-h)
+        background: rgba(10, 10, 10, 0.86)
+        backdrop-filter: saturate(160%) blur(16px)
+        -webkit-backdrop-filter: saturate(160%) blur(16px)
+        border-bottom: 1px solid var(--line)
+        opacity: 0
+        transition: opacity 0.4s $ease-out
+        pointer-events: none
+
+.scrolled::before
+    opacity: 1
+
+.hidden
+    transform: translate3d(0, -100%, 0)
+    // Keyboard users tabbing back into the header need to see it.
+    &:has(:focus-visible)
+        transform: none
+
+.bar
+    +container
+    position: relative
+    z-index: 2
+    height: var(--header-h)
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1.5rem
+
+// Logo //
+
+.logo
+    display: inline-flex
+    align-items: center
+    gap: 0.75rem
+    text-decoration: none
+    color: var(--fg)
+    +touch-target
+    +hover
+        .monogram
+            transform: rotate(-8deg) scale(1.05)
+
+.monogram
+    display: grid
+    place-items: center
+    width: 34px
+    height: 34px
+    border-radius: 9px
+    background: var(--fg)
+    color: var(--bg)
+    font-size: 0.8rem
+    font-weight: 700
+    letter-spacing: -0.02em
+    transition: transform 0.5s $ease-out
+
+.logoText
+    font-weight: 600
+    font-size: 0.95rem
+    letter-spacing: -0.01em
+    white-space: nowrap
+
+// The monogram alone identifies the site on very narrow phones.
+@media (max-width: 359px)
+    .logoText
+        position: absolute
+        width: 1px
+        height: 1px
+        overflow: hidden
+        clip-path: inset(50%)
+
+// Desktop nav //
+
+.desktopNav
+    display: none
+    align-items: center
+    gap: 0.25rem
+    padding: 4px
+    border: 1px solid var(--line)
+    border-radius: 999px
+    background: rgba(255, 255, 255, 0.02)
+    +from($bp-lg)
+        display: flex
+
+.navLink
+    padding: 0.5rem 0.95rem
+    border-radius: 999px
+    color: var(--muted)
+    font-size: 0.875rem
+    font-weight: 500
+    text-decoration: none
+    white-space: nowrap
+    transition: color 0.3s $ease-out, background-color 0.3s $ease-out
+    +hover
+        color: var(--fg)
+
+.active
+    color: var(--fg)
+    background: rgba(255, 255, 255, 0.08)
+
+// Right-hand actions //
+
+.actions
+    display: flex
+    align-items: center
+    gap: 0.75rem
+
+.cvButton
+    +button-primary
+    display: none
+    height: 38px
+    padding: 0 1rem
+    font-size: 0.85rem
+    // The Spanish nav labels leave no room for it below this width.
+    +from(1200px)
+        display: inline-flex
+
+// Mobile menu toggle //
+
+.menuButton
+    display: grid
+    place-items: center
+    width: 44px
+    height: 44px
+    border: 1px solid var(--line-strong)
+    border-radius: 999px
+    background: transparent
+    cursor: pointer
+    +from($bp-lg)
+        display: none
+
+.menuLines
+    position: relative
+    display: block
+    width: 16px
+    height: 8px
+    span
+        position: absolute
+        left: 0
+        width: 100%
+        height: 1.5px
+        background: var(--fg)
+        border-radius: 2px
+        transition: transform 0.45s $ease-out, top 0.45s $ease-out
+        &:first-child
+            top: 0
+        &:last-child
+            top: 100%
+
+.open .menuLines span
+    top: 50%
+    &:first-child
+        transform: translateY(-50%) rotate(45deg)
+    &:last-child
+        transform: translateY(-50%) rotate(-45deg)

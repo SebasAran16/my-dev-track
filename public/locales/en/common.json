@@ -1,29 +1,26 @@
 {
+  "meta": {
+    "title": "Sebastian Arango — Fullstack & Blockchain Developer",
+    "description": "Web3 developer portfolio — Solidity, Next.js, TypeScript. Building decentralized applications and smart contracts.",
+    "imageAlt": "Sebastian Arango — Web3 Developer"
+  },
   "home": {
-    "me": {
-      "normal": "I am ",
-      "highlight": "Sebastian Arango,"
-    },
-    "whatIAm": {
-      "highlight": "Senior Web3 Fullstack ",
-      "normal": "Developer and"
-    },
-    "moreAbout": " AI Enthusiast",
     "firstButton": "About Me",
     "secondButton": "Contact Me",
     "currently": "Currently {{role}} at {{company}}",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "subtitle": "Senior Web3 Fullstack Developer and AI Enthusiast",
+    "portraitAlt": "Portrait of {{name}}"
   },
   "about": {
     "whoAmI": "Who am I?",
-    "whoIAm": {
-      "1": "I am Sebastian Zambrano Arango, I have always been very curious and an enthusiast about technology. That lead me to discover Blockchain on 2021 and since then start learning about how the technology works, and as I loved it's capabilities and functionalities, I decided I will dedicate to it.",
-      "2": "With an school background of C language, I started learning Solidity on my own with all the resources that there are out there, completed several courses and realized I needed to learn more than Solidity if I wanted to dedicate to it, it was there when I learned about security and optimization in Solidity and more Languages and tools for being a Web3 Fullstack Developer such as Javascript and React with NextJs. And for testing all what I have learned I am building a protocol on my own which is in it's MVP phase right now.",
-      "3": "Lately I have been paying attention to AIs and figuring out how to use them in my daily study and coding sessions to improve my efficiency."
-    }
+    "whoIAm": [
+      "I am Sebastian Zambrano Arango, I have always been very curious and an enthusiast about technology. That lead me to discover Blockchain on 2021 and since then start learning about how the technology works, and as I loved it's capabilities and functionalities, I decided I will dedicate to it.",
+      "With an school background of C language, I started learning Solidity on my own with all the resources that there are out there, completed several courses and realized I needed to learn more than Solidity if I wanted to dedicate to it, it was there when I learned about security and optimization in Solidity and more Languages and tools for being a Web3 Fullstack Developer such as Javascript and React with NextJs. And for testing all what I have learned I am building a protocol on my own which is in it's MVP phase right now.",
+      "Lately I have been paying attention to AIs and figuring out how to use them in my daily study and coding sessions to improve my efficiency."
+    ]
   },
   "portfolio": {
-    "title": "Portfolio",
     "certifications": {
       "title": "Certifications",
       "issued": "Issued",
@@ -38,38 +35,52 @@
       "title": "Courses Done",
       "patrick": {
         "title": "Learn Blockchain, Solidity, and Full Stack Web3 Development with JavaScript (32-Hour Course)",
-        "description": "This was the greatest, longest and most advanced course I have done on Solidity so far, this covered every aspect needed to be a Web3Fullstack, from Solidity Syntax to be able to code our own NFT Marketplace and deploy on a website! Also covered important topics as secuity, proxies and governance tokens."
+        "description": [
+          "This was the greatest, longest and most advanced course I have done on Solidity so far, this covered every aspect needed to be a Web3Fullstack, from Solidity Syntax to be able to code our own NFT Marketplace and deploy on a website! Also covered important topics as secuity, proxies and governance tokens."
+        ]
       },
       "az": {
         "title": "Solidity from A to Z",
-        "description": "This was the first course that I took from Solidity, it was very clear at explaning each of Solidity's functionalities, and at the end we ended up building several projects to consolidate what we learned."
+        "description": [
+          "This was the first course that I took from Solidity, it was very clear at explaning each of Solidity's functionalities, and at the end we ended up building several projects to consolidate what we learned."
+        ]
       },
       "ethernaut": {
         "title": "Ethernaut - Openzeppelin",
-        "description": "Kind of a game, where you have to hack several contracts in order to pass to the next level, some levels simulate hacks that have happen in the Blockchain ecosystem and each of them gives you the opportunity to learn about Smart Contract's functionality, security or optimization."
+        "description": [
+          "Kind of a game, where you have to hack several contracts in order to pass to the next level, some levels simulate hacks that have happen in the Blockchain ecosystem and each of them gives you the opportunity to learn about Smart Contract's functionality, security or optimization."
+        ]
       },
       "cryptozombies": {
         "title": "CryptoZombies",
-        "description": "Great tool to consolidate Solidity's syntax, did it after my first Solidity course and it really help me to gain confidence with the language for being really intereactive as you learn coding a Crypto Zombies game!"
+        "description": [
+          "Great tool to consolidate Solidity's syntax, did it after my first Solidity course and it really help me to gain confidence with the language for being really intereactive as you learn coding a Crypto Zombies game!"
+        ]
       },
       "nextjs": {
         "title": "Next.js React Framework Course",
-        "description": {
-          "1": "Helped me get how to build a NextJs app, and to know all the features and advantages that we have when building a project with this amazing framework.",
-          "2": "We do this by building a whole website project going through each of the NextJs functionalities and uses."
-        }
+        "description": [
+          "Helped me get how to build a NextJs app, and to know all the features and advantages that we have when building a project with this amazing framework.",
+          "We do this by building a whole website project going through each of the NextJs functionalities and uses."
+        ]
       },
       "zach": {
         "title": "Frontend Web Development Bootcamp Course (JavaScript, HTML, CSS)",
-        "description": "This course was the one that gave me the confidence with Frontend, being able, after it, to build my own websites and keep learning about UI and UX building own projects and challenges in Frontend Mentor."
+        "description": [
+          "This course was the one that gave me the confidence with Frontend, being able, after it, to build my own websites and keep learning about UI and UX building own projects and challenges in Frontend Mentor."
+        ]
       },
       "alchemy": {
         "title": "JavaScript Fundamentals",
-        "description": "I had used and learned JavaScript before, but I lacked some knowledge to really understand all what we did with it on some other courses, this made me really understand the Fundamentals to get it and keep improving."
+        "description": [
+          "I had used and learned JavaScript before, but I lacked some knowledge to really understand all what we did with it on some other courses, this made me really understand the Fundamentals to get it and keep improving."
+        ]
       },
       "freecode": {
         "title": "JavaScript Basics",
-        "description": "First course I did when I started my journey for a Web3 Fullstack Dev, it was clear, helped me get and remember how the logic of programming works and some of the basic JavaScript functionalities, but as I had no background or guidance, I did not get it's potential and went to learn Solidity."
+        "description": [
+          "First course I did when I started my journey for a Web3 Fullstack Dev, it was clear, helped me get and remember how the logic of programming works and some of the basic JavaScript functionalities, but as I had no background or guidance, I did not get it's potential and went to learn Solidity."
+        ]
       },
       "visit": "Visit course"
     },
@@ -83,84 +94,84 @@
       "openclaw": {
         "title": "OpenClaw AI Skill — EtherMail",
         "skill": "AI / DevOps Tooling",
-        "description": {
-          "1": "Built an OpenClaw skill that gives AI agents full visibility into how EtherMail's services run locally and on remote servers via Docker.",
-          "2": "Used for automated debugging and operational insight — agents can now reason about the platform's runtime without manual context."
-        },
+        "description": [
+          "Built an OpenClaw skill that gives AI agents full visibility into how EtherMail's services run locally and on remote servers via Docker.",
+          "Used for automated debugging and operational insight — agents can now reason about the platform's runtime without manual context."
+        ],
         "siteButton": "Open Skill"
       },
       "marketingHub": {
         "title": "Marketing Hub — EtherMail",
         "skill": "Fullstack Web3 / CRM",
-        "description": {
-          "1": "Created, maintained and continuously extended a CRM-like marketing tool end-to-end — a Web3-native dashboard for audience management, segmentation and email campaign orchestration.",
-          "2": "Vue, Nuxt and Nest across the stack, processing large data volumes through Redis, MySQL and MongoDB."
-        },
+        "description": [
+          "Created, maintained and continuously extended a CRM-like marketing tool end-to-end — a Web3-native dashboard for audience management, segmentation and email campaign orchestration.",
+          "Vue, Nuxt and Nest across the stack, processing large data volumes through Redis, MySQL and MongoDB."
+        ],
         "siteButton": "Visit Site"
       },
       "emailAirdrops": {
         "title": "Email-Airdrops — EtherMail",
         "skill": "Smart Contracts / Fullstack",
-        "description": {
-          "1": "Development of FE, BE & EVM Smart Contracts to send ERC20 and ERC721 tokens via email.",
-          "2": "Full integration into the platform, allowing campaigns to deliver token rewards directly to inboxes."
-        },
+        "description": [
+          "Development of FE, BE & EVM Smart Contracts to send ERC20 and ERC721 tokens via email.",
+          "Full integration into the platform, allowing campaigns to deliver token rewards directly to inboxes."
+        ],
         "siteButton": "Visit Site"
       },
       "emtStrategy": {
         "title": "EMT Strategy — EtherMail",
         "skill": "Smart Contracts / DeFi",
-        "description": {
-          "1": "Development of the EMT Token together with two strategy contracts: a recurring user pool and an investor cliff vesting contract.",
-          "2": "End-to-end test coverage with Chai and audited rollouts to mainnet."
-        },
+        "description": [
+          "Development of the EMT Token together with two strategy contracts: a recurring user pool and an investor cliff vesting contract.",
+          "End-to-end test coverage with Chai and audited rollouts to mainnet."
+        ],
         "siteButton": "Visit Pools"
       },
       "txRay": {
         "title": "Tx-Ray — EtherMail",
         "skill": "Backend / Web3 / Email",
-        "description": {
-          "1": "Scalable backend service that decodes EVM transactions on the fly and presents them in a user-friendly way through email.",
-          "2": "Built end-to-end across BE and FE to make on-chain activity readable for non-technical users."
-        },
+        "description": [
+          "Scalable backend service that decodes EVM transactions on the fly and presents them in a user-friendly way through email.",
+          "Built end-to-end across BE and FE to make on-chain activity readable for non-technical users."
+        ],
         "siteButton": "Visit Site"
       },
       "smartContractMonitoring": {
         "title": "Smart Contract Monitoring — EtherMail",
         "skill": "Backend / Data",
-        "description": {
-          "1": "Designed and implemented from scratch a backend system to ingest and monitor on-chain Smart Contract events in real time.",
-          "2": "Schema design and sustainable-code focus to support long-term observability and analytics."
-        },
+        "description": [
+          "Designed and implemented from scratch a backend system to ingest and monitor on-chain Smart Contract events in real time.",
+          "Schema design and sustainable-code focus to support long-term observability and analytics."
+        ],
         "siteButton": "Visit Site"
       },
       "defiContribute": {
         "title": "DefiContribute Protocol (MVP)",
         "skill": "Web3 Fullstack",
-        "description": {
-          "1": "As coding is best way to learn, after studying all required to do a project on Blockchain, with the FrontEnd required, I decided to do a whole Web3 Protocol on myself from scratch!",
-          "2": "This helped me challenge myself and try out all what I have learned so far and see how I would work without any guidance as I had been doing so far."
-        },
+        "description": [
+          "As coding is best way to learn, after studying all required to do a project on Blockchain, with the FrontEnd required, I decided to do a whole Web3 Protocol on myself from scratch!",
+          "This helped me challenge myself and try out all what I have learned so far and see how I would work without any guidance as I had been doing so far."
+        ],
         "siteButton": "See Site",
         "codeButton": "See Code"
       },
       "mutantBeers": {
         "title": "Landing Page Cerveza Mutant Apes",
         "skill": "Frontend",
-        "description": {
-          "1": "First ever project where I have worked at in the IT sector.",
-          "2": "A really good way to see how teams on the sector work and fit in for trying to do a great end product!"
-        },
+        "description": [
+          "First ever project where I have worked at in the IT sector.",
+          "A really good way to see how teams on the sector work and fit in for trying to do a great end product!"
+        ],
         "siteButton": "See site",
         "codeButton": "See code"
       },
       "nftMarketplace": {
         "title": "NFT Marketplace",
         "skill": "Web3 Fullstack",
-        "description": {
-          "1": "During course from Patrick Collins we created a whole NFT collection, uploading NFT metadata to NFT Storage and also created a whole Marketplace contract to see, list, buy and sell NFTs!",
-          "2": "A really complex project that help me familarize with tools, testing, blockchain usage (gas, costs, security...) and place it all into a great project!"
-        },
+        "description": [
+          "During course from Patrick Collins we created a whole NFT collection, uploading NFT metadata to NFT Storage and also created a whole Marketplace contract to see, list, buy and sell NFTs!",
+          "A really complex project that help me familarize with tools, testing, blockchain usage (gas, costs, security...) and place it all into a great project!"
+        ],
         "siteButton": "See site",
         "codeButton": "See code"
       },
@@ -196,5 +207,41 @@
     "years_other": "{{count}} yrs",
     "months_one": "{{count}} mo",
     "months_other": "{{count}} mos"
+  },
+  "experience": {
+    "htec": {
+      "description": [
+        "Recently joined HTEC as a Software Engineer — more details on the work coming soon."
+      ]
+    },
+    "ethermailSenior": {
+      "description": [
+        "Promoted to lead the Web3 surface of the product: project planning, team management and audit assessment became part of the day-to-day.",
+        "Owning features end-to-end — from smart contract design to production rollout — while helping the team keep a high bar on code quality and security."
+      ],
+      "projects": {
+        "txRay": "Scalable system designed to decode transactions on the fly and show them in a user-friendly way through email.",
+        "emtStrategy": "Development of the EMT Token together with two strategy contracts for recurring user pools and an investor cliff vesting contract.",
+        "emailAirdrops": "Development of FE, BE & EVM Smart Contracts to integrate both ERC20 and ERC721 airdrop tooling on the platform.",
+        "marketingHub": "Created, maintained and continuously extended the platform's CRM-like tool end-to-end — a Web3-native dashboard for audience management, segmentation and email campaign orchestration.",
+        "certikAudit": "Coordinated and assessed the Certik audit of EtherMail's contracts."
+      }
+    },
+    "ethermailIntern": {
+      "description": [
+        "The possibility of learning an growing in this company is something that I will always be grateful for.",
+        "Being working with an amazing product focusing on the purpose of the underlaying technology is something that I always desired when getting into Blockchain and EtherMail made me feel like that.",
+        "The mixture of the constant practice of Web3 and Web2 technology made all of my knowledge settle and build one that I did not have before."
+      ],
+      "projects": {
+        "smartContractMonitoring": "Development from scratch of a BE system to monitor Smart Contract data from synced events. DB design and sustainable-code focused."
+      }
+    },
+    "fiverr": {
+      "description": [
+        "Working with different clients has allowed me to both improve my skills, adapting myself and learning depending on their needs and requirements, and also to improve my communication skills and candidness.",
+        "Having worked from building projects from scratch with no team to teach someone how to code his first Smart Contract, leaving all the basis and resources to follow the study, has given me a solid basis to every project."
+      ]
+    }
   }
 }

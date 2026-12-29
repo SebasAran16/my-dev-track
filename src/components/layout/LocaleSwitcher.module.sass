@@ -1,0 +1,22 @@
+@use "mixins" as *
+
+.locales
+    display: flex
+    align-items: center
+    gap: 2px
+    font-family: var(--font-mono)
+    font-size: 0.75rem
+
+.locale
+    padding: 0.35rem 0.5rem
+    border-radius: 6px
+    color: var(--muted)
+    text-decoration: none
+    transition: color 0.3s $ease-out, background-color 0.3s $ease-out
+    +touch-target(0.5rem, 0px)
+    +hover
+        color: var(--fg)
+
+.active
+    color: var(--fg)
+    background: rgba(255, 255, 255, 0.08)
